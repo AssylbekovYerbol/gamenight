@@ -1,0 +1,126 @@
+/* ---------- surfaces: ivory "cards" sitting on the felt ---------- */
+.panel, .game-card, .stat, .state, .filters {
+  --fg: var(--ink);
+  --muted-c: #6b665a;
+  --link: var(--wine);
+  background: var(--ivory);
+  color: var(--ink);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .25), 0 8px 18px -12px rgba(0, 0, 0, .6);
+}
+.panel { padding: 18px; margin-bottom: 16px; }
+.panel h2:first-child, .panel h3:first-child { margin-top: 0; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 16px;
+  background: var(--brass); color: var(--ink);
+  border: 1px solid var(--brass); border-radius: 8px;
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform .12s ease, background .12s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); background: #e0b05e; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--fg); border-color: currentColor; }
+.btn-ghost:hover:not(:disabled) { background: rgba(127, 127, 127, .15); }
+.btn-danger { background: var(--wine); border-color: var(--wine); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #b83c39; }
+
+/* ---------- forms ---------- */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; min-width: 0; }
+.field label { font-size: .9rem; font-weight: 600; }
+input, select, textarea {
+  width: 100%; min-height: 40px; padding: 8px 10px;
+  font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid #b9ab86; border-radius: 8px;
+}
+textarea { resize: vertical; }
+.has-error input, .has-error select, .has-error textarea { border-color: var(--wine); background: #fff4f2; }
+.field small { color: var(--muted-c); font-size: .82rem; }
+.field-error, small.field-error { color: var(--wine); font-weight: 600; font-size: .88rem; }
+.form > * + .btn, .form > .row { margin-top: 4px; }
+
+/* ---------- navbar ---------- */
+.navbar { background: var(--felt-deep); border-bottom: 2px solid var(--brass); position: sticky; top: 0; z-index: 20; }
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+.brand { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--ivory); text-decoration: none; letter-spacing: .01em; }
+.nav { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; justify-content: flex-end; }
+.nav a:not(.btn) { color: var(--ivory); text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; }
+.nav a:not(.btn):hover { border-bottom-color: var(--muted-c); }
+.nav a.active { border-bottom-color: var(--brass); }
+.nav-toggle { display: none; background: none; color: var(--ivory); border: 1px solid var(--ivory); border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
+.badge-status { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted-c); }
+.badge-status .dot { width: 9px; height: 9px; border-radius: 50%; background: #5bd08a; }
+.badge-status.is-offline { color: #ffd1c9; font-weight: 600; }
+.badge-status.is-offline .dot { background: #ff6b5b; }
+
+.footer { border-top: 1px solid rgba(255, 255, 255, .12); padding: 18px 0; font-size: .9rem; color: var(--muted-c); }
+.footer .container { display: flex; justify-content: space-between; }
+
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-block; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--felt-deep); padding: 12px 20px 18px; border-bottom: 2px solid var(--brass); }
+  .nav.is-open { display: flex; }
+}
+
+/* ---------- states ---------- */
+.state { padding: 28px; text-align: center; margin: 16px 0; }
+.state .row { justify-content: center; }
+.state-error h2 { color: var(--wine); }
+.spinner-wrap { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 40px; color: var(--muted-c); }
+.spinner { width: 24px; height: 24px; border: 3px solid rgba(255, 255, 255, .2); border-top-color: var(--brass); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- toasts ---------- */
+.toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 50; max-width: min(380px, calc(100vw - 32px)); }
+.toast { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; background: var(--ink); color: var(--ivory); border-left: 5px solid var(--brass); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+.toast-success { border-left-color: #5bd08a; }
+.toast-error { border-left-color: #ff6b5b; }
+.toast button { background: none; border: 0; color: inherit; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+
+/* ---------- game cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin: 12px 0 20px; }
+.grid.is-dim { opacity: .55; transition: opacity .15s; }
+.game-card { position: relative; overflow: hidden; transition: transform .15s ease; }
+.game-card:hover { transform: translateY(-3px); }
+.game-card-link { display: block; color: inherit; text-decoration: none; }
+.game-box {
+  position: relative; height: 104px; display: grid; place-items: center;
+  background: linear-gradient(135deg, hsl(var(--hue) 50% 40%), hsl(var(--hue) 55% 24%));
+  border-bottom: 6px solid hsl(var(--hue) 60% 62%);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .12);
+}
+.game-box.big { width: 120px; height: 120px; border-radius: 12px; flex: none; }
+.game-icon { font-size: 2.4rem; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+.game-year { position: absolute; right: 10px; bottom: 8px; font-size: .75rem; color: rgba(255, 255, 255, .8); }
+.game-body { padding: 12px 14px 14px; }
+.game-body h3 { margin-bottom: 2px; }
+.game-body p { margin-bottom: 8px; font-size: .88rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none; padding: 0; margin: 0 0 6px; font-size: .88rem; }
+.complexity { letter-spacing: 2px; color: var(--wine); font-size: .8rem; margin: 0; }
+
+.fav-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--wine); font-size: 1.25rem; cursor: pointer; line-height: 1; }
+.fav-btn.is-active { background: var(--wine); color: #fff; border-color: var(--wine); }
+.fav-float { position: absolute; top: 8px; right: 8px; }
+.fav-inline { margin-top: 6px; }
+
+/* ---------- pagination, tabs ---------- */
+.pagination { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 16px 0; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+.tabs button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--muted-c); background: transparent; color: var(--ivory); font: inherit; cursor: pointer; }
+.tabs button.is-active { background: var(--brass); border-color: var(--brass); color: var(--ink); font-weight: 600; }
+
+/* ---------- dashboard bits ---------- */
+.stat { padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.stat-value { font-family: var(--serif); font-size: 2rem; line-height: 1.1; }
+.stat-label { font-weight: 600; }
+.stat-hint { font-size: .82rem; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 28px; gap: 10px; align-items: center; width: 100%; padding: 6px 4px; font: inherit; color: inherit; background: none; border: 0; text-align: left; border-radius: 6px; }
+button.bar-row { cursor: pointer; }
+button.bar-row:hover { background: rgba(0, 0, 0, .06); }
+.bar-track { height: 10px; background: #e2d8bd; border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--wine); border-radius: 999px; }
+.bar-value { text-align: right; font-variant-numeric: tabular-nums; }
